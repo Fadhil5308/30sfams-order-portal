@@ -1303,9 +1303,9 @@ tbody tr:hover { background: #ef424d08; }
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
   /* Keep the item list inside its own scroll area so it cannot overlap notes or totals. */
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   min-height: 0;
-  max-height: min(34vh, 260px);
+  max-height: min(42vh, 300px);
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -1316,11 +1316,15 @@ tbody tr:hover { background: #ef424d08; }
 .checkout-inline .checkout-cart-item {
   min-width: 0;
   flex: none;
-  padding: 12px 0;
+  gap: 5px;
+  padding: 8px 0;
   border: 0;
   border-bottom: 1px solid #3b292d;
   border-radius: 0;
   background: transparent;
+}
+.checkout-inline .checkout-item-name {
+  gap: 2px;
 }
 .checkout-inline .checkout-item-name strong {
   font-size: 10px;
