@@ -1302,14 +1302,20 @@ tbody tr:hover { background: #ef424d08; }
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
-  flex: 1 1 auto;
+  /* Keep the item list inside its own scroll area so it cannot overlap notes or totals. */
+  flex: 0 1 auto;
   min-height: 0;
-  max-height: none;
-  overflow: visible;
-  padding-top: 8px;
+  max-height: min(34vh, 260px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 4px 0 0;
+  scrollbar-width: thin;
+  scrollbar-color: #65343b transparent;
 }
 .checkout-inline .checkout-cart-item {
   min-width: 0;
+  flex: none;
   padding: 12px 0;
   border: 0;
   border-bottom: 1px solid #3b292d;
@@ -1320,6 +1326,7 @@ tbody tr:hover { background: #ef424d08; }
   font-size: 10px;
 }
 .checkout-inline .checkout-clear-button {
+  flex: none;
   align-self: flex-end;
   margin: 9px 0 0;
 }
@@ -1398,6 +1405,9 @@ tbody tr:hover { background: #ef424d08; }
     max-height: none;
     margin-top: 0;
     overflow: visible;
+  }
+  .checkout-inline .checkout-cart-items {
+    max-height: min(42vh, 280px);
   }
   .catalog-layout .resource-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
